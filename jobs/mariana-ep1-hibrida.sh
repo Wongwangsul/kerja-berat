@@ -58,3 +58,4 @@ sha256sum out/final.mp4
 split -b 20M -d -a 2 out/final.mp4 "../hasil-run/mariana-ep1-hibrida-chunk-"
 ls -la ../hasil-run/
 echo RENDER_JOB_DONE
+# retrigger 29 Nov 15.05 WIB: pesan commit bersih tanpa [skip ci]
