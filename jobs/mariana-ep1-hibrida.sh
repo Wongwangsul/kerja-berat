@@ -4,7 +4,17 @@ set -x
 cd mariana-ep1-hibrida || exit 1
 export REMOTION_TMP=$PWD/remotion-tmp TEMP=$PWD/remotion-tmp TMP=$PWD/remotion-tmp
 mkdir -p remotion-tmp out public/footage dl
-node --version; npm --version; ffmpeg -version 2>/dev/null | head -1
+node --version; npm --version
+# ffmpeg TIDAK ada di runner ubuntu-latest (gagal 29 Nov 15.34: semua trim footage gagal,
+# render jalan 22% lalu mati 404 f-turun.mp4) — pasang dulu, lalu verifikasi keras.
+if ! command -v ffmpeg >/dev/null 2>&1; then
+  echo "ffmpeg tidak ditemukan — memasang via apt..."
+  export DEBIAN_FRONTEND=noninteractive
+  sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+fi
+command -v ffmpeg || { echo "FATAL: ffmpeg tetap tidak tersedia"; exit 1; }
+command -v ffprobe || { echo "FATAL: ffprobe tetap tidak tersedia"; exit 1; }
+ffmpeg -version 2>/dev/null | head -1
 npm ci --no-audit --no-fund 2>&1 | tail -2
 # narasi: rakit ulang dari chunk base64 milik proyek v1 (sudah ada di repo)
 cp ../mariana-ep1/public/narasi-ep1.mp3.b64.* public/
@@ -28,6 +38,11 @@ ffmpeg -v error -ss 1  -i dl/snailfish.mp4 -t 14    $X public/footage/f-ikan.mp4
 ffmpeg -v error -ss 1.5 -t 40 -i dl/lavas.mp4 -vf "setpts=PTS/0.8643,fps=30,scale=1920:1080" -an -c:v libx264 -crf 20 -pix_fmt yuv420p public/footage/f-batu.mp4 -y
 ffmpeg -v error -i dl/debris.mp4 -filter_complex "[0:v]trim=3.8:8.0,setpts=PTS-STARTPTS[a];[0:v]trim=16:24.5,setpts=PTS-STARTPTS[b];[0:v]trim=36:43.0,setpts=PTS-STARTPTS[c];[0:v]trim=28:35.5,setpts=PTS-STARTPTS[d];[0:v]trim=55:59.4,setpts=PTS-STARTPTS[e];[a][b][c][d][e]concat=n=5:v=1:a=0,fps=30,scale=1920:1080:flags=lanczos,unsharp=5:5:0.5[v]" -map "[v]" -t 31.58 -an -c:v libx264 -crf 20 -pix_fmt yuv420p public/footage/f-sampah.mp4 -y
 for f in public/footage/*.mp4; do echo "$f dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f") size=$(stat -c%s "$f")"; done
+# gagal-cepat: jangan buang 12 menit render bila ada footage yang gagal dipotong
+for f in f-turun f-mikroba f-amfipoda f-ikan f-batu f-sampah; do
+  [ -s "public/footage/$f.mp4" ] || { echo "FATAL: public/footage/$f.mp4 hilang/kosong"; exit 1; }
+done
+echo "FOOTAGE_OK 6/6"
 # --- render ---
 node render.mjs > render.log 2>&1
 RC=$?
@@ -58,4 +73,3 @@ sha256sum out/final.mp4
 split -b 20M -d -a 2 out/final.mp4 "../hasil-run/mariana-ep1-hibrida-chunk-"
 ls -la ../hasil-run/
 echo RENDER_JOB_DONE
-# retrigger 29 Nov 15.05 WIB: pesan commit bersih tanpa [skip ci]
