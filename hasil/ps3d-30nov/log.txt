@@ -1,0 +1,108 @@
+=== Mesin runner GitHub Actions ===
+Inti CPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.5Gi        11Gi        42Mi       3.1Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /
+Linux runnervm3lb7s 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+=== Mulai pekerjaan: jobs/ps3d-30nov.sh ===
++ cd ps3d
++ export REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp TEMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ TEMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ mkdir -p remotion-tmp out public
++ node --version
+v24.22.3
++ npm --version
+11.19.1
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ node render_all.mjs
++ RC=0
++ tail -40 render_all.log
+PipitCapung progress 15% 100s
+PipitCapung progress 20% 130s
+PipitCapung progress 25% 160s
+PipitCapung progress 30% 191s
+PipitCapung progress 35% 221s
+PipitCapung progress 40% 250s
+PipitCapung progress 45% 282s
+PipitCapung progress 50% 314s
+PipitCapung progress 55% 346s
+PipitCapung progress 60% 378s
+PipitCapung progress 65% 410s
+PipitCapung progress 70% 441s
+PipitCapung progress 75% 473s
+PipitCapung progress 80% 505s
+PipitCapung progress 85% 537s
+PipitCapung progress 90% 568s
+PipitCapung progress 100% 590s
+DONE PipitCapung 1009 frames in 589.7s = 0.58s/frame size=13209925 sha256=ba8bc3ccaba256cf4726fba0267dc2609f19efee23a01a4190697072c6cae158
+comp PandaBeruang 950 frames
+PandaBeruang progress 5% 53s
+PandaBeruang progress 10% 95s
+PandaBeruang progress 15% 137s
+PandaBeruang progress 20% 179s
+PandaBeruang progress 25% 220s
+PandaBeruang progress 30% 262s
+PandaBeruang progress 35% 302s
+PandaBeruang progress 40% 345s
+PandaBeruang progress 45% 387s
+PandaBeruang progress 50% 430s
+PandaBeruang progress 55% 473s
+PandaBeruang progress 60% 517s
+PandaBeruang progress 65% 558s
+PandaBeruang progress 70% 601s
+PandaBeruang progress 75% 644s
+PandaBeruang progress 80% 687s
+PandaBeruang progress 85% 730s
+PandaBeruang progress 90% 775s
+PandaBeruang progress 100% 802s
+DONE PandaBeruang 950 frames in 801.9s = 0.84s/frame size=19227988 sha256=277d0a6df1284d09c1a428669995b645b5e027e58802e0a1b50c5576b42e28b8
+ALL_DONE total_s 1981.3
++ mkdir -p ../hasil-run
++ cp render_all.log ../hasil-run/
++ '[' 0 -ne 0 ']'
++ for f in out/udang-anjinglaut.mp4 out/pipit-capung.mp4 out/panda-beruang.mp4
+++ basename out/udang-anjinglaut.mp4 .mp4
++ slug=udang-anjinglaut
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/udang-anjinglaut.mp4
+jobs/ps3d-30nov.sh: line 20: ffprobe: command not found
++ true
++ sha256sum out/udang-anjinglaut.mp4
+f4f23d8d2eb0486744e3b43eb160e85be023962daaaa064b1ca6926b01806531  out/udang-anjinglaut.mp4
++ split -b 20M -d -a 2 out/udang-anjinglaut.mp4 ../hasil-run/udang-anjinglaut-chunk-
++ for f in out/udang-anjinglaut.mp4 out/pipit-capung.mp4 out/panda-beruang.mp4
+++ basename out/pipit-capung.mp4 .mp4
++ slug=pipit-capung
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/pipit-capung.mp4
+jobs/ps3d-30nov.sh: line 20: ffprobe: command not found
++ true
++ sha256sum out/pipit-capung.mp4
+ba8bc3ccaba256cf4726fba0267dc2609f19efee23a01a4190697072c6cae158  out/pipit-capung.mp4
++ split -b 20M -d -a 2 out/pipit-capung.mp4 ../hasil-run/pipit-capung-chunk-
++ for f in out/udang-anjinglaut.mp4 out/pipit-capung.mp4 out/panda-beruang.mp4
+++ basename out/panda-beruang.mp4 .mp4
++ slug=panda-beruang
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/panda-beruang.mp4
+jobs/ps3d-30nov.sh: line 20: ffprobe: command not found
++ true
++ sha256sum out/panda-beruang.mp4
+277d0a6df1284d09c1a428669995b645b5e027e58802e0a1b50c5576b42e28b8  out/panda-beruang.mp4
++ split -b 20M -d -a 2 out/panda-beruang.mp4 ../hasil-run/panda-beruang-chunk-
++ ls -la ../hasil-run/
+total 42428
+drwxr-xr-x  2 runner runner     4096 Nov 29 09:59 .
+drwxr-xr-x 25 runner runner     4096 Nov 29 09:26 ..
+-rw-r--r--  1 runner runner     4272 Nov 29 09:59 log.txt
+-rw-r--r--  1 runner runner 19227988 Nov 29 09:59 panda-beruang-chunk-00
+-rw-r--r--  1 runner runner 13209925 Nov 29 09:59 pipit-capung-chunk-00
+-rw-r--r--  1 runner runner     2348 Nov 29 09:59 render_all.log
+-rw-r--r--  1 runner runner 10978936 Nov 29 09:59 udang-anjinglaut-chunk-00
++ echo RENDER_JOB_DONE
+RENDER_JOB_DONE
+=== Selesai. Kode keluar: 0 ===
