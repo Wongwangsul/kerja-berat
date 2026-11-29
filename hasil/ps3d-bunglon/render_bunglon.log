@@ -1,0 +1,22 @@
+bundle_s 13.2
+comp BunglonLidah 6166 frames @ 30 fps 1920x1080
+progress 5% 219s
+progress 10% 440s
+progress 15% 648s
+progress 20% 858s
+progress 25% 1073s
+progress 30% 1297s
+progress 35% 1537s
+progress 40% 1829s
+progress 45% 2101s
+progress 50% 2314s
+progress 55% 2520s
+progress 60% 2712s
+progress 65% 2900s
+progress 70% 3087s
+progress 75% 3278s
+progress 80% 3464s
+progress 85% 3668s
+progress 90% 3878s
+progress 100% 4061s
+DONE BunglonLidah 6166 frames in 4061.3s = 0.66s/frame size=29289801 sha256=1cdc56ac52c77541849d0497f03e85684a6611103af75732636480269b4fef36

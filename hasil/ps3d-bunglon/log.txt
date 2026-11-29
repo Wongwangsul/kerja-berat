@@ -1,0 +1,71 @@
+=== Mesin runner GitHub Actions ===
+Inti CPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.2Gi        10Gi        44Mi       4.2Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   61G   84G  43% /
+Linux runnervm3lb7s 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+=== Mulai pekerjaan: jobs/ps3d-bunglon.sh ===
++ cd ps3d
++ export REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp TEMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ TEMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ mkdir -p remotion-tmp out public
++ node --version
+v24.22.3
++ npm --version
+11.19.1
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ export CONCURRENCY=2
++ CONCURRENCY=2
++ node render_bunglon.mjs
++ RC=0
++ tail -40 render_bunglon.log
+bundle_s 13.2
+comp BunglonLidah 6166 frames @ 30 fps 1920x1080
+progress 5% 219s
+progress 10% 440s
+progress 15% 648s
+progress 20% 858s
+progress 25% 1073s
+progress 30% 1297s
+progress 35% 1537s
+progress 40% 1829s
+progress 45% 2101s
+progress 50% 2314s
+progress 55% 2520s
+progress 60% 2712s
+progress 65% 2900s
+progress 70% 3087s
+progress 75% 3278s
+progress 80% 3464s
+progress 85% 3668s
+progress 90% 3878s
+progress 100% 4061s
+DONE BunglonLidah 6166 frames in 4061.3s = 0.66s/frame size=29289801 sha256=1cdc56ac52c77541849d0497f03e85684a6611103af75732636480269b4fef36
++ mkdir -p ../hasil-run
++ cp render_bunglon.log ../hasil-run/
++ '[' 0 -ne 0 ']'
++ f=out/bunglon-lidah.mp4
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/bunglon-lidah.mp4
+jobs/ps3d-bunglon.sh: line 19: ffprobe: command not found
++ true
++ sha256sum out/bunglon-lidah.mp4
+1cdc56ac52c77541849d0497f03e85684a6611103af75732636480269b4fef36  out/bunglon-lidah.mp4
++ split -b 20M -d -a 2 out/bunglon-lidah.mp4 ../hasil-run/bunglon-lidah-chunk-
++ ls -la ../hasil-run/
+total 28620
+drwxr-xr-x  2 runner runner     4096 Nov 29 22:33 .
+drwxr-xr-x 26 runner runner     4096 Nov 29 21:25 ..
+-rw-r--r--  1 runner runner 20971520 Nov 29 22:33 bunglon-lidah-chunk-00
+-rw-r--r--  1 runner runner  8318281 Nov 29 22:33 bunglon-lidah-chunk-01
+-rw-r--r--  1 runner runner     2340 Nov 29 22:33 log.txt
+-rw-r--r--  1 runner runner      561 Nov 29 22:33 render_bunglon.log
++ echo RENDER_JOB_DONE
+RENDER_JOB_DONE
+=== Selesai. Kode keluar: 0 ===
