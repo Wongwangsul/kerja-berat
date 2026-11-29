@@ -8,9 +8,9 @@ import { createReadStream, statSync } from "node:fs";
 import path from "node:path";
 
 const JOBS = [
-  { id: "JerapahKanguru", out: "out/jerapah-kanguru.mp4" },
-  { id: "HiuBintangLaut", out: "out/hiu-bintanglaut.mp4" },
-  { id: "CamarAngsa", out: "out/camar-angsa.mp4" },
+  { id: "UdangAnjingLaut", out: "out/udang-anjinglaut.mp4" },
+  { id: "PipitCapung", out: "out/pipit-capung.mp4" },
+  { id: "PandaBeruang", out: "out/panda-beruang.mp4" },
 ];
 
 function sha256(file) {
