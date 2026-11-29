@@ -1,0 +1,123 @@
+=== Mesin runner GitHub Actions ===
+Inti CPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi        11Gi        42Mi       3.1Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /
+Linux runnervm3lb7s 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+=== Mulai pekerjaan: jobs/mariana-ep1-hibrida.sh ===
++ cd mariana-ep1-hibrida
++ export REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1-hibrida/remotion-tmp TEMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1-hibrida/remotion-tmp TMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1-hibrida/remotion-tmp
++ REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1-hibrida/remotion-tmp
++ TEMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1-hibrida/remotion-tmp
++ TMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1-hibrida/remotion-tmp
++ mkdir -p remotion-tmp out public/footage dl
++ node --version
+v24.22.3
++ npm --version
+11.19.1
++ ffmpeg -version
++ head -1
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ cp ../mariana-ep1/public/narasi-ep1.mp3.b64.00 ../mariana-ep1/public/narasi-ep1.mp3.b64.01 ../mariana-ep1/public/narasi-ep1.mp3.b64.02 ../mariana-ep1/public/narasi-ep1.mp3.b64.03 ../mariana-ep1/public/narasi-ep1.mp3.b64.04 ../mariana-ep1/public/narasi-ep1.mp3.b64.05 ../mariana-ep1/public/narasi-ep1.mp3.b64.06 ../mariana-ep1/public/narasi-ep1.mp3.b64.07 ../mariana-ep1/public/narasi-ep1.mp3.b64.08 ../mariana-ep1/public/narasi-ep1.mp3.b64.09 ../mariana-ep1/public/narasi-ep1.mp3.b64.10 ../mariana-ep1/public/narasi-ep1.mp3.b64.11 public/
++ cat public/narasi-ep1.mp3.b64.00 public/narasi-ep1.mp3.b64.01 public/narasi-ep1.mp3.b64.02 public/narasi-ep1.mp3.b64.03 public/narasi-ep1.mp3.b64.04 public/narasi-ep1.mp3.b64.05 public/narasi-ep1.mp3.b64.06 public/narasi-ep1.mp3.b64.07 public/narasi-ep1.mp3.b64.08 public/narasi-ep1.mp3.b64.09 public/narasi-ep1.mp3.b64.10 public/narasi-ep1.mp3.b64.11
++ base64 -d
++ ls -la public/
+total 17336
+drwxr-xr-x 3 runner runner    4096 Nov 29 08:17 .
+drwxr-xr-x 8 runner runner    4096 Nov 29 08:17 ..
+drwxr-xr-x 2 runner runner    4096 Nov 29 08:17 footage
+-rw-r--r-- 1 runner runner 7544109 Nov 29 08:17 narasi-ep1.mp3
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.00
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.01
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.02
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.03
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.04
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.05
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.06
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.07
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.08
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.09
+-rw-r--r-- 1 runner runner  921600 Nov 29 08:17 narasi-ep1.mp3.b64.10
+-rw-r--r-- 1 runner runner   53565 Nov 29 08:17 narasi-ep1.mp3.b64.11
++ B=https://archive.oceanexplorer.noaa.gov/okeanos/explorations
++ curl -sL --retry 3 -o dl/jelly.mp4 https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1605/dailyupdates/media/video/0424-jelly/0424-jelly-1920x1080.mp4
++ curl -sL --retry 3 -o dl/eelpout.mp4 https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1605/dailyupdates/media/video/0707-fish/0707-fish-1920x1080.mp4
++ curl -sL --retry 3 -o dl/lavas.mp4 https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1605/dailyupdates/media/video/0429-glassy-lavas/0429_glassy_lavas_1920x1080.mp4
++ curl -sL --retry 3 -o dl/debris.mp4 https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1605/logs/apr22/media/video/debris-640x360.mp4
++ curl -sL --retry 3 -o dl/snailfish.mp4 https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1402/dailyupdates/media/video/ex1402-snailfish-640x360.mp4
++ curl -sL --retry 3 -o dl/amphipod.ogv https://upload.wikimedia.org/wikipedia/commons/6/61/The-Hadal-Amphipod-Hirondellea-gigas-Possessing-a-Unique-Cellulase-for-Digesting-Wooden-Debris-pone.0042727.s007.ogv
++ ls -la dl/
+total 234836
+drwxr-xr-x 2 runner runner     4096 Nov 29 08:17 .
+drwxr-xr-x 8 runner runner     4096 Nov 29 08:17 ..
+-rw-r--r-- 1 runner runner  1968139 Nov 29 08:17 amphipod.ogv
+-rw-r--r-- 1 runner runner 27859003 Nov 29 08:17 debris.mp4
+-rw-r--r-- 1 runner runner 80854135 Nov 29 08:17 eelpout.mp4
+-rw-r--r-- 1 runner runner 48766249 Nov 29 08:17 jelly.mp4
+-rw-r--r-- 1 runner runner 57916159 Nov 29 08:17 lavas.mp4
+-rw-r--r-- 1 runner runner 23091808 Nov 29 08:17 snailfish.mp4
++ X='-an -c:v libx264 -crf 20 -pix_fmt yuv420p -r 30'
++ ffmpeg -v error -ss 7 -i dl/jelly.mp4 -t 23.26 -vf scale=1920:1080 -an -c:v libx264 -crf 20 -pix_fmt yuv420p -r 30 public/footage/f-turun.mp4 -y
+jobs/mariana-ep1-hibrida.sh: line 24: ffmpeg: command not found
++ ffmpeg -v error -ss 9 -i dl/eelpout.mp4 -t 18.96 -vf scale=1920:1080 -an -c:v libx264 -crf 20 -pix_fmt yuv420p -r 30 public/footage/f-mikroba.mp4 -y
+jobs/mariana-ep1-hibrida.sh: line 25: ffmpeg: command not found
++ ffmpeg -v error -ss 22 -i dl/amphipod.ogv -t 22.6 -vf scale=960:720,unsharp=5:5:0.6 -an -c:v libx264 -crf 20 -pix_fmt yuv420p -r 30 public/footage/f-amfipoda.mp4 -y
+jobs/mariana-ep1-hibrida.sh: line 26: ffmpeg: command not found
++ ffmpeg -v error -ss 1 -i dl/snailfish.mp4 -t 14 -an -c:v libx264 -crf 20 -pix_fmt yuv420p -r 30 public/footage/f-ikan.mp4 -y
+jobs/mariana-ep1-hibrida.sh: line 27: ffmpeg: command not found
++ ffmpeg -v error -ss 1.5 -t 40 -i dl/lavas.mp4 -vf setpts=PTS/0.8643,fps=30,scale=1920:1080 -an -c:v libx264 -crf 20 -pix_fmt yuv420p public/footage/f-batu.mp4 -y
+jobs/mariana-ep1-hibrida.sh: line 28: ffmpeg: command not found
++ ffmpeg -v error -i dl/debris.mp4 -filter_complex '[0:v]trim=3.8:8.0,setpts=PTS-STARTPTS[a];[0:v]trim=16:24.5,setpts=PTS-STARTPTS[b];[0:v]trim=36:43.0,setpts=PTS-STARTPTS[c];[0:v]trim=28:35.5,setpts=PTS-STARTPTS[d];[0:v]trim=55:59.4,setpts=PTS-STARTPTS[e];[a][b][c][d][e]concat=n=5:v=1:a=0,fps=30,scale=1920:1080:flags=lanczos,unsharp=5:5:0.5[v]' -map '[v]' -t 31.58 -an -c:v libx264 -crf 20 -pix_fmt yuv420p public/footage/f-sampah.mp4 -y
+jobs/mariana-ep1-hibrida.sh: line 29: ffmpeg: command not found
++ for f in public/footage/*.mp4
+++ ffprobe -v error -show_entries format=duration -of csv=p=0 'public/footage/*.mp4'
+jobs/mariana-ep1-hibrida.sh: line 30: ffprobe: command not found
+++ stat -c%s 'public/footage/*.mp4'
+stat: cannot statx 'public/footage/*.mp4': No such file or directory
++ echo 'public/footage/*.mp4 dur= size='
+public/footage/*.mp4 dur= size=
++ node render.mjs
++ RC=1
++ tail -30 render.log
+[31m---[39m
+[40m http://localhost:3000/proxy?src=http%3A%2F%2Flocalhost%3A3000%2Fpublic%2Ffootage%2Ff-turun.mp4&time=0&transparent=false&toneMapped=true [49m [31mFailed to load resource: the server responded with a status of 500 (Internal Server Error)[39m
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+SymbolicateableError: Received a status code of 404 while downloading file http://localhost:3000/public/footage/f-turun.mp4.
+The response body was:
+---
+{"statusCode":404,"message":"The requested path (/home/runner/work/kerja-berat/kerja-berat/mariana-ep1-hibrida/remotion-tmp/remotion-webpack-bundle-pyLC3P/public/footage/f-turun.mp4) could not be found"}
+---
+    at readFile (file:///home/runner/work/kerja-berat/kerja-berat/mariana-ep1-hibrida/node_modules/@remotion/renderer/dist/esm/index.mjs:1168:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at readFile (file:///home/runner/work/kerja-berat/kerja-berat/mariana-ep1-hibrida/node_modules/@remotion/renderer/dist/esm/index.mjs:1168:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at execute (http://localhost:3000/bundle.js:21071:21) {
+  stackFrame: [
+    {
+      columnNumber: 20,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'execute',
+      lineNumber: 21070
+    }
+  ],
+  delayRenderCall: null,
+  frame: 3437,
+  chunk: null
+}
+
+Node.js v24.22.3
++ mkdir -p ../hasil-run
++ cp render.log ../hasil-run/
++ '[' 1 -ne 0 ']'
++ echo 'RENDER FAILED rc=1'
+RENDER FAILED rc=1
++ exit 1
+=== Selesai. Kode keluar: 1 ===
