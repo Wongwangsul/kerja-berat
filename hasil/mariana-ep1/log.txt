@@ -1,0 +1,96 @@
+=== Mesin runner GitHub Actions ===
+Inti CPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.3Gi        11Gi        45Mi       2.9Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /
+Linux runnervm3lb7s 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+=== Mulai pekerjaan: jobs/mariana-ep1.sh ===
++ cd mariana-ep1
++ export REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1/remotion-tmp TEMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1/remotion-tmp TMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1/remotion-tmp
++ REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1/remotion-tmp
++ TEMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1/remotion-tmp
++ TMP=/home/runner/work/kerja-berat/kerja-berat/mariana-ep1/remotion-tmp
++ mkdir -p remotion-tmp out
++ node --version
+v24.22.3
++ npm --version
+11.19.1
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ cat public/narasi-ep1.mp3.b64.00 public/narasi-ep1.mp3.b64.01 public/narasi-ep1.mp3.b64.02 public/narasi-ep1.mp3.b64.03 public/narasi-ep1.mp3.b64.04 public/narasi-ep1.mp3.b64.05 public/narasi-ep1.mp3.b64.06 public/narasi-ep1.mp3.b64.07 public/narasi-ep1.mp3.b64.08 public/narasi-ep1.mp3.b64.09 public/narasi-ep1.mp3.b64.10 public/narasi-ep1.mp3.b64.11
++ base64 -d
++ ls -la public/
+total 17332
+drwxr-xr-x 2 runner runner    4096 Nov 29 01:07 .
+drwxr-xr-x 7 runner runner    4096 Nov 29 01:07 ..
+-rw-r--r-- 1 runner runner 7544109 Nov 29 01:07 narasi-ep1.mp3
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.00
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.01
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.02
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.03
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.04
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.05
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.06
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.07
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.08
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.09
+-rw-r--r-- 1 runner runner  921600 Nov 29 01:07 narasi-ep1.mp3.b64.10
+-rw-r--r-- 1 runner runner   53565 Nov 29 01:07 narasi-ep1.mp3.b64.11
++ node render.mjs
++ RC=0
++ tail -30 render.log
+progress 40% 1131s
+progress 42% 1187s
+progress 44% 1239s
+progress 46% 1293s
+progress 48% 1348s
+progress 50% 1405s
+progress 52% 1460s
+progress 54% 1519s
+progress 56% 1580s
+progress 59% 1674s
+progress 61% 1727s
+progress 63% 1786s
+progress 65% 1844s
+progress 67% 1904s
+progress 69% 1967s
+progress 71% 2029s
+progress 73% 2085s
+progress 75% 2144s
+progress 77% 2205s
+progress 79% 2268s
+progress 81% 2328s
+progress 83% 2388s
+progress 85% 2451s
+progress 87% 2511s
+progress 89% 2569s
+progress 91% 2631s
+progress 93% 2687s
+progress 100% 2731s
+DONE frames 14143 render_s 2731.1 size 61114643
+ALL_DONE total_s 2750.6
++ mkdir -p ../hasil-run
++ cp render.log ../hasil-run/
++ '[' 0 -ne 0 ']'
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/mariana-ep1.mp4
+jobs/mariana-ep1.sh: line 17: ffprobe: command not found
++ true
++ sha256sum out/mariana-ep1.mp4
+f89f4c1001c85ad7c0933b4fe66b7d6cc3df46422326a1f85466caa10fc42a5b  out/mariana-ep1.mp4
++ split -b 20M -d -a 2 out/mariana-ep1.mp4 ../hasil-run/mariana-ep1-chunk-
++ ls -la ../hasil-run/
+total 59700
+drwxr-xr-x  2 runner runner     4096 Nov 29 01:53 .
+drwxr-xr-x 24 runner runner     4096 Nov 29 01:07 ..
+-rw-r--r--  1 runner runner     3724 Nov 29 01:53 log.txt
+-rw-r--r--  1 runner runner 20971520 Nov 29 01:53 mariana-ep1-chunk-00
+-rw-r--r--  1 runner runner 20971520 Nov 29 01:53 mariana-ep1-chunk-01
+-rw-r--r--  1 runner runner 19171603 Nov 29 01:53 mariana-ep1-chunk-02
+-rw-r--r--  1 runner runner      986 Nov 29 01:53 render.log
++ echo RENDER_JOB_DONE
+RENDER_JOB_DONE
+=== Selesai. Kode keluar: 0 ===
