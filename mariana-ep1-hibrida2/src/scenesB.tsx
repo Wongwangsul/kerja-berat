@@ -150,10 +150,17 @@ export const S10: React.FC<SP> = ({ gt, s }) => {
         </AbsoluteFill>
       </Sequence>
       {/* Fase B (121,80–137,84): ubur-ubur Crossota di kolom air — layar penuh terang,
-          TANPA lapisan penggelap hitam v1; keterangan jadi baris kecil di bawah */}
+          TANPA lapisan penggelap hitam v1; keterangan jadi baris kecil di bawah.
+          Dua potongan: B1 (121,8–126,3) tampak dari bawah; B2 (126,3–137,84) tampak
+          samping besar — potongan jatuh tepat pada kalimat "GELAP TOTAL" */}
       <Sequence from={Math.round((121.8 - s.start) * 30)} durationInFrames={Math.round((s.end - 121.8) * 30)}>
         <AbsoluteFill style={{ opacity: phaseB }}>
-          <FootageBg file="f-turun.mp4" scrim="soft" />
+          <Sequence from={0} durationInFrames={Math.round((126.3 - 121.8) * 30)}>
+            <FootageBg file="f-turun.mp4" scrim="soft" />
+          </Sequence>
+          <Sequence from={Math.round((126.3 - 121.8) * 30)} durationInFrames={Math.round((s.end - 126.3) * 30)}>
+            <FootageBg file="f-turun2.mp4" scrim="soft" />
+          </Sequence>
           <svg width={1920} height={1080} style={{ position: "absolute" }}>
             {/* pengukur kedalaman — overlay tipis di kanan */}
             <line x1={1640} y1={215} x2={1640} y2={930} stroke="#41688c" strokeWidth={4} />

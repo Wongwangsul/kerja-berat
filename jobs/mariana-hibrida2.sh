@@ -41,24 +41,25 @@ ls -la dl/
 X="-an -c:v libx264 -crf 20 -pix_fmt yuv420p -r 30"
 ffmpeg -v error -ss 15.5 -i dl/jelly2.mp4      -t 5.78  -vf "scale=1920:1080:flags=lanczos,unsharp=5:5:0.4" $X public/footage/f-judul.mp4 -y
 ffmpeg -v error -ss 6.0  -i dl/rov.mp4         -t 7.22  -vf "scale=1920:1080:flags=lanczos,unsharp=5:5:0.4" $X public/footage/f-luncur.mp4 -y
-ffmpeg -v error -ss 10   -i dl/jelly.mp4       -t 16.04 -vf "scale=1920:1080" $X public/footage/f-turun.mp4 -y
+ffmpeg -v error -ss 10   -i dl/jelly.mp4       -t 4.5   -vf "scale=1920:1080" $X public/footage/f-turun.mp4 -y
+ffmpeg -v error -ss 19.6 -i dl/jelly.mp4       -t 11.6  -vf "scale=1920:1080" $X public/footage/f-turun2.mp4 -y
 ffmpeg -v error -ss 9    -i dl/cuskeel.mp4     -t 18.8  -vf "scale=1920:1080:flags=lanczos,unsharp=5:5:0.4" $X public/footage/f-cuskeel.mp4 -y
 ffmpeg -v error -ss 13   -i dl/chimney.mp4     -t 20.74 -vf "scale=1920:1080:flags=lanczos,unsharp=5:5:0.4" $X public/footage/f-cerobong.mp4 -y
 ffmpeg -v error -ss 49.5 -i dl/basketstar.mp4  -t 6.88  -vf "eq=gamma=1.18,scale=1920:1080:flags=lanczos,unsharp=5:5:0.4" $X public/footage/f-komunitas.mp4 -y
 ffmpeg -v error -ss 9    -i dl/eelpout.mp4     -t 18.96 -vf "scale=1920:1080" $X public/footage/f-mikroba.mp4 -y
 ffmpeg -v error -ss 3    -i dl/holo.mp4        -t 13.05 -vf "scale=1920:1080:flags=lanczos" $X public/footage/f-teripang.mp4 -y
 ffmpeg -v error -ss 22   -i dl/amphipod.ogv    -t 22.6  -vf "scale=1920:1080:flags=lanczos,hqdn3d=3:3:4:4,unsharp=5:5:0.7" $X public/footage/f-amfipoda.mp4 -y
-ffmpeg -v error -ss 1    -i dl/snailfish.mp4   -t 14    -vf "scale=1920:1080:flags=lanczos,eq=gamma=1.08,unsharp=5:5:0.5" $X public/footage/f-ikan.mp4 -y
+ffmpeg -v error -ss 4.8 -t 8.0 -i dl/snailfish.mp4 -vf "setpts=PTS/0.5714,fps=30,scale=1920:1080:flags=lanczos,eq=gamma=1.08,unsharp=5:5:0.5" -an -c:v libx264 -crf 20 -pix_fmt yuv420p public/footage/f-ikan.mp4 -y
 ffmpeg -v error -ss 1.5 -t 40 -i dl/lavas.mp4 -vf "setpts=PTS/0.8643,fps=30,scale=1920:1080" -an -c:v libx264 -crf 20 -pix_fmt yuv420p public/footage/f-batu.mp4 -y
 ffmpeg -v error -i dl/debris.mp4 -filter_complex "[0:v]trim=3.8:8.0,setpts=PTS-STARTPTS[a];[0:v]trim=16:24.5,setpts=PTS-STARTPTS[b];[0:v]trim=36:43.0,setpts=PTS-STARTPTS[c];[0:v]trim=28:35.5,setpts=PTS-STARTPTS[d];[0:v]trim=55:59.4,setpts=PTS-STARTPTS[e];[a][b][c][d][e]concat=n=5:v=1:a=0,fps=30,scale=1920:1080:flags=lanczos,unsharp=5:5:0.5,eq=gamma=1.3:brightness=0.03:contrast=1.06:saturation=1.12[v]" -map "[v]" -t 31.58 -an -c:v libx264 -crf 20 -pix_fmt yuv420p public/footage/f-sampah.mp4 -y
 ffmpeg -v error -ss 12   -i dl/coralgarden.mp4 -t 26.56 -vf "scale=1920:1080:flags=lanczos,unsharp=5:5:0.4" $X public/footage/f-taman.mp4 -y
 ffmpeg -v error -ss 22   -i dl/ghostfish.mp4   -t 13.79 -vf "scale=1920:1080" $X public/footage/f-hantu.mp4 -y
 for f in public/footage/*.mp4; do echo "$f dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f") size=$(stat -c%s "$f")"; done
 # gagal-cepat: jangan buang waktu render bila ada footage yang gagal dipotong
-for f in f-judul f-luncur f-turun f-cuskeel f-cerobong f-komunitas f-mikroba f-teripang f-amfipoda f-ikan f-batu f-sampah f-taman f-hantu; do
+for f in f-judul f-luncur f-turun f-turun2 f-cuskeel f-cerobong f-komunitas f-mikroba f-teripang f-amfipoda f-ikan f-batu f-sampah f-taman f-hantu; do
   [ -s "public/footage/$f.mp4" ] || { echo "FATAL: public/footage/$f.mp4 hilang/kosong"; exit 1; }
 done
-echo "FOOTAGE_OK 14/14"
+echo "FOOTAGE_OK 15/15"
 # --- render ---
 node render.mjs > render.log 2>&1
 RC=$?
