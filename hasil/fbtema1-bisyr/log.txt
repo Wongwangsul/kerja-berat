@@ -1,0 +1,70 @@
+=== Mesin runner GitHub Actions ===
+Inti CPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.1Gi        10Gi        46Mi       4.2Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   61G   84G  43% /
+Linux runnervm3lb7s 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+=== Mulai pekerjaan: jobs/fbtema1-bisyr.sh ===
++ cd fbtema1
++ export REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/fbtema1/remotion-tmp TEMP=/home/runner/work/kerja-berat/kerja-berat/fbtema1/remotion-tmp TMP=/home/runner/work/kerja-berat/kerja-berat/fbtema1/remotion-tmp
++ REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/fbtema1/remotion-tmp
++ TEMP=/home/runner/work/kerja-berat/kerja-berat/fbtema1/remotion-tmp
++ TMP=/home/runner/work/kerja-berat/kerja-berat/fbtema1/remotion-tmp
++ mkdir -p remotion-tmp out public
++ node --version
+v24.22.3
++ npm --version
+11.19.1
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ export CONCURRENCY=2
++ CONCURRENCY=2
++ node render.mjs
++ RC=0
++ tail -40 render.log
+bundle_s 10.1
+comp BisyrDoa 1519 frames @ 30 fps 1080x1920
+progress 5% 68s
+progress 10% 125s
+progress 15% 185s
+progress 20% 253s
+progress 25% 331s
+progress 30% 408s
+progress 35% 486s
+progress 40% 566s
+progress 45% 632s
+progress 50% 683s
+progress 55% 759s
+progress 60% 833s
+progress 65% 901s
+progress 70% 957s
+progress 75% 1014s
+progress 80% 1068s
+progress 85% 1116s
+progress 90% 1197s
+progress 100% 1267s
+DONE BisyrDoa 1519 frames in 1267.2s = 0.83s/frame size=16381693 sha256=c8666306a7a65273dc5240ebc976b0e90d09ddb7b726229b09e4a6af7495f39c
++ mkdir -p ../hasil-run
++ cp render.log ../hasil-run/fbtema1-render.log
++ '[' 0 -ne 0 ']'
++ f=out/bisyr-doa.mp4
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/bisyr-doa.mp4
+jobs/fbtema1-bisyr.sh: line 19: ffprobe: command not found
++ true
++ sha256sum out/bisyr-doa.mp4
+c8666306a7a65273dc5240ebc976b0e90d09ddb7b726229b09e4a6af7495f39c  out/bisyr-doa.mp4
++ split -b 20M -d -a 2 out/bisyr-doa.mp4 ../hasil-run/bisyr-doa-chunk-
++ ls -la ../hasil-run/
+total 16016
+drwxr-xr-x  2 runner runner     4096 Nov 30 01:46 .
+drwxr-xr-x 28 runner runner     4096 Nov 30 01:24 ..
+-rw-r--r--  1 runner runner 16381693 Nov 30 01:46 bisyr-doa-chunk-00
+-rw-r--r--  1 runner runner      542 Nov 30 01:46 fbtema1-render.log
+-rw-r--r--  1 runner runner     2314 Nov 30 01:46 log.txt
++ echo RENDER_JOB_DONE
+RENDER_JOB_DONE
+=== Selesai. Kode keluar: 0 ===

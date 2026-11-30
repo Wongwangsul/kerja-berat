@@ -1,0 +1,22 @@
+bundle_s 10.1
+comp BisyrDoa 1519 frames @ 30 fps 1080x1920
+progress 5% 68s
+progress 10% 125s
+progress 15% 185s
+progress 20% 253s
+progress 25% 331s
+progress 30% 408s
+progress 35% 486s
+progress 40% 566s
+progress 45% 632s
+progress 50% 683s
+progress 55% 759s
+progress 60% 833s
+progress 65% 901s
+progress 70% 957s
+progress 75% 1014s
+progress 80% 1068s
+progress 85% 1116s
+progress 90% 1197s
+progress 100% 1267s
+DONE BisyrDoa 1519 frames in 1267.2s = 0.83s/frame size=16381693 sha256=c8666306a7a65273dc5240ebc976b0e90d09ddb7b726229b09e4a6af7495f39c
