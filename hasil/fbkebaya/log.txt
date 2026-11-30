@@ -1,0 +1,71 @@
+=== Mesin runner GitHub Actions ===
+Inti CPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.5Gi        10Gi        42Mi       4.3Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   61G   84G  43% /
+Linux runnervm3lb7s 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+=== Mulai pekerjaan: jobs/fbkebaya.sh ===
++ cd fbkebaya
++ export REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/fbkebaya/remotion-tmp TEMP=/home/runner/work/kerja-berat/kerja-berat/fbkebaya/remotion-tmp TMP=/home/runner/work/kerja-berat/kerja-berat/fbkebaya/remotion-tmp
++ REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/fbkebaya/remotion-tmp
++ TEMP=/home/runner/work/kerja-berat/kerja-berat/fbkebaya/remotion-tmp
++ TMP=/home/runner/work/kerja-berat/kerja-berat/fbkebaya/remotion-tmp
++ mkdir -p remotion-tmp out public
++ node --version
+v24.22.3
++ npm --version
+11.19.1
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ export CONCURRENCY=2
++ CONCURRENCY=2
++ node render.mjs
++ RC=0
++ tail -40 render.log
+bundle_s 9.8
+comp KebayaIbu 2226 frames @ 30 fps 1080x1920
+progress 5% 112s
+progress 10% 218s
+progress 15% 317s
+progress 20% 405s
+progress 25% 495s
+progress 30% 588s
+progress 35% 682s
+progress 40% 775s
+progress 45% 874s
+progress 50% 982s
+progress 55% 1087s
+progress 60% 1176s
+progress 65% 1269s
+progress 70% 1363s
+progress 75% 1458s
+progress 80% 1550s
+progress 85% 1641s
+progress 90% 1714s
+progress 100% 1788s
+DONE KebayaIbu 2226 frames in 1788.4s = 0.80s/frame size=30814539 sha256=2cfbaa2ee2e13ae90c6b8b37eb3b33fa7324ac4feb2f0f1ac9004d132505d13c
++ mkdir -p ../hasil-run
++ cp render.log ../hasil-run/fbkebaya-render.log
++ '[' 0 -ne 0 ']'
++ f=out/kebaya-ibu.mp4
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/kebaya-ibu.mp4
+jobs/fbkebaya.sh: line 19: ffprobe: command not found
++ true
++ sha256sum out/kebaya-ibu.mp4
+2cfbaa2ee2e13ae90c6b8b37eb3b33fa7324ac4feb2f0f1ac9004d132505d13c  out/kebaya-ibu.mp4
++ split -b 20M -d -a 2 out/kebaya-ibu.mp4 ../hasil-run/kebaya-ibu-chunk-
++ ls -la ../hasil-run/
+total 30112
+drwxr-xr-x  2 runner runner     4096 Nov 30 05:31 .
+drwxr-xr-x 29 runner runner     4096 Nov 30 05:01 ..
+-rw-r--r--  1 runner runner      548 Nov 30 05:31 fbkebaya-render.log
+-rw-r--r--  1 runner runner 20971520 Nov 30 05:31 kebaya-ibu-chunk-00
+-rw-r--r--  1 runner runner  9843019 Nov 30 05:31 kebaya-ibu-chunk-01
+-rw-r--r--  1 runner runner     2324 Nov 30 05:31 log.txt
++ echo RENDER_JOB_DONE
+RENDER_JOB_DONE
+=== Selesai. Kode keluar: 0 ===

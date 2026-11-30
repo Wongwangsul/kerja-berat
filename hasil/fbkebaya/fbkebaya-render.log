@@ -1,0 +1,22 @@
+bundle_s 9.8
+comp KebayaIbu 2226 frames @ 30 fps 1080x1920
+progress 5% 112s
+progress 10% 218s
+progress 15% 317s
+progress 20% 405s
+progress 25% 495s
+progress 30% 588s
+progress 35% 682s
+progress 40% 775s
+progress 45% 874s
+progress 50% 982s
+progress 55% 1087s
+progress 60% 1176s
+progress 65% 1269s
+progress 70% 1363s
+progress 75% 1458s
+progress 80% 1550s
+progress 85% 1641s
+progress 90% 1714s
+progress 100% 1788s
+DONE KebayaIbu 2226 frames in 1788.4s = 0.80s/frame size=30814539 sha256=2cfbaa2ee2e13ae90c6b8b37eb3b33fa7324ac4feb2f0f1ac9004d132505d13c
