@@ -1,4 +1,4 @@
-// Combined heavy-run render: bundle ONCE, then render all three 29 Nov Shorts
+// Combined heavy-run render: bundle ONCE, then render all three 1 Des Shorts
 // in sequence (video only, no audio) into out/<slug>.mp4.
 // Env: CHROME_BIN (optional path to chrome headless shell), CONCURRENCY (default 3)
 import { bundle } from "@remotion/bundler";
@@ -8,9 +8,9 @@ import { createReadStream, statSync } from "node:fs";
 import path from "node:path";
 
 const JOBS = [
-  { id: "UdangAnjingLaut", out: "out/udang-anjinglaut.mp4" },
-  { id: "PipitCapung", out: "out/pipit-capung.mp4" },
-  { id: "PandaBeruang", out: "out/panda-beruang.mp4" },
+  { id: "GagakKupuKupu", out: "out/gagak-kupukupu.mp4" },
+  { id: "MonyetKatak", out: "out/monyet-katak.mp4" },
+  { id: "KepitingIkanTerbang", out: "out/kepiting-ikanterbang.mp4" },
 ];
 
 function sha256(file) {
