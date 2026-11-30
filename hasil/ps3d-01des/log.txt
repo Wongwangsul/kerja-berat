@@ -1,0 +1,108 @@
+=== Mesin runner GitHub Actions ===
+Inti CPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.3Gi        10Gi        45Mi       4.3Gi        13Gi
+Swap:             0B          0B          0B
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   58G   87G  40% /
+Linux ip-10-0-135-184 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 x86_64 GNU/Linux
+=== Mulai pekerjaan: jobs/ps3d-01des.sh ===
++ cd ps3d
++ export REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp TEMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ TEMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ mkdir -p remotion-tmp out public
++ node --version
+v24.22.3
++ npm --version
+11.19.1
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ node render_all.mjs
++ RC=0
++ tail -40 render_all.log
+MonyetKatak progress 15% 70s
+MonyetKatak progress 20% 91s
+MonyetKatak progress 25% 112s
+MonyetKatak progress 30% 134s
+MonyetKatak progress 35% 155s
+MonyetKatak progress 40% 176s
+MonyetKatak progress 45% 197s
+MonyetKatak progress 50% 219s
+MonyetKatak progress 55% 240s
+MonyetKatak progress 60% 260s
+MonyetKatak progress 65% 281s
+MonyetKatak progress 70% 301s
+MonyetKatak progress 75% 321s
+MonyetKatak progress 80% 340s
+MonyetKatak progress 85% 358s
+MonyetKatak progress 90% 374s
+MonyetKatak progress 100% 386s
+DONE MonyetKatak 960 frames in 385.7s = 0.40s/frame size=16584223 sha256=e30749cc699d88e166b5c53c608cb5a11b521a9146abb557e408710a65f78584
+comp KepitingIkanTerbang 1125 frames
+KepitingIkanTerbang progress 5% 24s
+KepitingIkanTerbang progress 10% 42s
+KepitingIkanTerbang progress 15% 61s
+KepitingIkanTerbang progress 20% 80s
+KepitingIkanTerbang progress 25% 100s
+KepitingIkanTerbang progress 30% 121s
+KepitingIkanTerbang progress 35% 143s
+KepitingIkanTerbang progress 40% 165s
+KepitingIkanTerbang progress 45% 188s
+KepitingIkanTerbang progress 50% 210s
+KepitingIkanTerbang progress 55% 234s
+KepitingIkanTerbang progress 60% 257s
+KepitingIkanTerbang progress 65% 281s
+KepitingIkanTerbang progress 70% 303s
+KepitingIkanTerbang progress 75% 326s
+KepitingIkanTerbang progress 80% 349s
+KepitingIkanTerbang progress 85% 373s
+KepitingIkanTerbang progress 90% 397s
+KepitingIkanTerbang progress 100% 414s
+DONE KepitingIkanTerbang 1125 frames in 413.7s = 0.37s/frame size=17124513 sha256=cd644e453755ce14e8e35e369344266169b4132d9bc6675a3905941e58272295
+ALL_DONE total_s 1236.8
++ mkdir -p ../hasil-run
++ cp render_all.log ../hasil-run/
++ '[' 0 -ne 0 ']'
++ for f in out/gagak-kupukupu.mp4 out/monyet-katak.mp4 out/kepiting-ikanterbang.mp4
+++ basename out/gagak-kupukupu.mp4 .mp4
++ slug=gagak-kupukupu
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/gagak-kupukupu.mp4
+jobs/ps3d-01des.sh: line 20: ffprobe: command not found
++ true
++ sha256sum out/gagak-kupukupu.mp4
+a605f7d21428a6689c671efa7ba2e4c3dd57de310b40ac8347ce2d7aa2f8e6bf  out/gagak-kupukupu.mp4
++ split -b 20M -d -a 2 out/gagak-kupukupu.mp4 ../hasil-run/gagak-kupukupu-chunk-
++ for f in out/gagak-kupukupu.mp4 out/monyet-katak.mp4 out/kepiting-ikanterbang.mp4
+++ basename out/monyet-katak.mp4 .mp4
++ slug=monyet-katak
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/monyet-katak.mp4
+jobs/ps3d-01des.sh: line 20: ffprobe: command not found
++ true
++ sha256sum out/monyet-katak.mp4
+e30749cc699d88e166b5c53c608cb5a11b521a9146abb557e408710a65f78584  out/monyet-katak.mp4
++ split -b 20M -d -a 2 out/monyet-katak.mp4 ../hasil-run/monyet-katak-chunk-
++ for f in out/gagak-kupukupu.mp4 out/monyet-katak.mp4 out/kepiting-ikanterbang.mp4
+++ basename out/kepiting-ikanterbang.mp4 .mp4
++ slug=kepiting-ikanterbang
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/kepiting-ikanterbang.mp4
+jobs/ps3d-01des.sh: line 20: ffprobe: command not found
++ true
++ sha256sum out/kepiting-ikanterbang.mp4
+cd644e453755ce14e8e35e369344266169b4132d9bc6675a3905941e58272295  out/kepiting-ikanterbang.mp4
++ split -b 20M -d -a 2 out/kepiting-ikanterbang.mp4 ../hasil-run/kepiting-ikanterbang-chunk-
++ ls -la ../hasil-run/
+total 48316
+drwxr-xr-x  2 runner runner     4096 Nov 30 09:27 .
+drwxr-xr-x 29 runner runner     4096 Nov 30 09:07 ..
+-rw-r--r--  1 runner runner 15743662 Nov 30 09:27 gagak-kupukupu-chunk-00
+-rw-r--r--  1 runner runner 17124513 Nov 30 09:27 kepiting-ikanterbang-chunk-00
+-rw-r--r--  1 runner runner     4478 Nov 30 09:27 log.txt
+-rw-r--r--  1 runner runner 16584223 Nov 30 09:27 monyet-katak-chunk-00
+-rw-r--r--  1 runner runner     2448 Nov 30 09:27 render_all.log
++ echo RENDER_JOB_DONE
+RENDER_JOB_DONE
+=== Selesai. Kode keluar: 0 ===
