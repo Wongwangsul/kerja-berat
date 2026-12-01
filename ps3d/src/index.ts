@@ -22,6 +22,9 @@ import { UdangAnjingLaut, UDANG_FRAMES } from "./videos/udang/UdangAnjingLaut";
 import { GagakKupuKupu, GAGAK_FRAMES } from "./videos/gagak/GagakKupuKupu";
 import { MonyetKatak, MONYET_FRAMES } from "./videos/monyet/MonyetKatak";
 import { KepitingIkanTerbang, KEPITING_FRAMES } from "./videos/kepiting/KepitingIkanTerbang";
+import { KanguruKuraKura, KANGURU_FRAMES } from "./videos/kanguru/KanguruKuraKura";
+import { BintangLautGurita, BINTANG_FRAMES } from "./videos/bintanglaut/BintangLautGurita";
+import { AngsaBurungHantu, ANGSA_FRAMES } from "./videos/angsa/AngsaBurungHantu";
 
 const COMPS = [
   { id: "LebahPelikan", component: LebahPelikan, durationInFrames: LEBAH_FRAMES },
@@ -46,6 +49,9 @@ const COMPS = [
   { id: "GagakKupuKupu", component: GagakKupuKupu, durationInFrames: GAGAK_FRAMES },
   { id: "MonyetKatak", component: MonyetKatak, durationInFrames: MONYET_FRAMES },
   { id: "KepitingIkanTerbang", component: KepitingIkanTerbang, durationInFrames: KEPITING_FRAMES },
+  { id: "KanguruKuraKura", component: KanguruKuraKura, durationInFrames: KANGURU_FRAMES },
+  { id: "BintangLautGurita", component: BintangLautGurita, durationInFrames: BINTANG_FRAMES },
+  { id: "AngsaBurungHantu", component: AngsaBurungHantu, durationInFrames: ANGSA_FRAMES },
 ] as const;
 
 const Root: React.FC = () => React.createElement(React.Fragment, null,
