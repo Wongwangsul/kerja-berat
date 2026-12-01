@@ -1,0 +1,108 @@
+=== Mesin runner GitHub Actions ===
+Inti CPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.4Gi        10Gi        42Mi       4.4Gi        14Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   62G   84G  43% /
+Linux runnervm3lb7s 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+=== Mulai pekerjaan: jobs/ps3d-02des.sh ===
++ cd ps3d
++ export REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp TEMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ REMOTION_TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ TEMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ TMP=/home/runner/work/kerja-berat/kerja-berat/ps3d/remotion-tmp
++ mkdir -p remotion-tmp out public
++ node --version
+v24.22.3
++ npm --version
+11.19.1
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ node render_all.mjs
++ RC=0
++ tail -40 render_all.log
+BintangLautGurita progress 15% 127s
+BintangLautGurita progress 20% 166s
+BintangLautGurita progress 25% 205s
+BintangLautGurita progress 30% 243s
+BintangLautGurita progress 35% 282s
+BintangLautGurita progress 40% 321s
+BintangLautGurita progress 45% 363s
+BintangLautGurita progress 50% 402s
+BintangLautGurita progress 55% 441s
+BintangLautGurita progress 60% 481s
+BintangLautGurita progress 65% 521s
+BintangLautGurita progress 70% 562s
+BintangLautGurita progress 75% 608s
+BintangLautGurita progress 80% 654s
+BintangLautGurita progress 85% 699s
+BintangLautGurita progress 90% 745s
+BintangLautGurita progress 100% 776s
+DONE BintangLautGurita 1080 frames in 775.8s = 0.72s/frame size=15882733 sha256=dbc0314fb80b19b3af78cb7cc4633ee29a50daed261d8e739e212b829f7451e6
+comp AngsaBurungHantu 1163 frames
+AngsaBurungHantu progress 5% 42s
+AngsaBurungHantu progress 10% 72s
+AngsaBurungHantu progress 15% 104s
+AngsaBurungHantu progress 20% 137s
+AngsaBurungHantu progress 25% 168s
+AngsaBurungHantu progress 30% 200s
+AngsaBurungHantu progress 35% 233s
+AngsaBurungHantu progress 40% 266s
+AngsaBurungHantu progress 45% 299s
+AngsaBurungHantu progress 50% 334s
+AngsaBurungHantu progress 55% 367s
+AngsaBurungHantu progress 60% 401s
+AngsaBurungHantu progress 65% 433s
+AngsaBurungHantu progress 70% 469s
+AngsaBurungHantu progress 75% 503s
+AngsaBurungHantu progress 80% 537s
+AngsaBurungHantu progress 85% 571s
+AngsaBurungHantu progress 90% 604s
+AngsaBurungHantu progress 100% 626s
+DONE AngsaBurungHantu 1163 frames in 625.9s = 0.54s/frame size=13258255 sha256=8fb64b96755a52381540e7a8fa46ad4fadcbeae43b357fd2bfe8ee13030c908f
+ALL_DONE total_s 2067.5
++ mkdir -p ../hasil-run
++ cp render_all.log ../hasil-run/
++ '[' 0 -ne 0 ']'
++ for f in out/kanguru-kurakura.mp4 out/bintanglaut-gurita.mp4 out/angsa-burunghantu.mp4
+++ basename out/kanguru-kurakura.mp4 .mp4
++ slug=kanguru-kurakura
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/kanguru-kurakura.mp4
+jobs/ps3d-02des.sh: line 20: ffprobe: command not found
++ true
++ sha256sum out/kanguru-kurakura.mp4
+a02ee196602f49c02d778206e80ebdbaa48d8906fa63206a455a58a22d733e60  out/kanguru-kurakura.mp4
++ split -b 20M -d -a 2 out/kanguru-kurakura.mp4 ../hasil-run/kanguru-kurakura-chunk-
++ for f in out/kanguru-kurakura.mp4 out/bintanglaut-gurita.mp4 out/angsa-burunghantu.mp4
+++ basename out/bintanglaut-gurita.mp4 .mp4
++ slug=bintanglaut-gurita
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/bintanglaut-gurita.mp4
+jobs/ps3d-02des.sh: line 20: ffprobe: command not found
++ true
++ sha256sum out/bintanglaut-gurita.mp4
+dbc0314fb80b19b3af78cb7cc4633ee29a50daed261d8e739e212b829f7451e6  out/bintanglaut-gurita.mp4
++ split -b 20M -d -a 2 out/bintanglaut-gurita.mp4 ../hasil-run/bintanglaut-gurita-chunk-
++ for f in out/kanguru-kurakura.mp4 out/bintanglaut-gurita.mp4 out/angsa-burunghantu.mp4
+++ basename out/angsa-burunghantu.mp4 .mp4
++ slug=angsa-burunghantu
++ ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/angsa-burunghantu.mp4
+jobs/ps3d-02des.sh: line 20: ffprobe: command not found
++ true
++ sha256sum out/angsa-burunghantu.mp4
+8fb64b96755a52381540e7a8fa46ad4fadcbeae43b357fd2bfe8ee13030c908f  out/angsa-burunghantu.mp4
++ split -b 20M -d -a 2 out/angsa-burunghantu.mp4 ../hasil-run/angsa-burunghantu-chunk-
++ ls -la ../hasil-run/
+total 37556
+drwxr-xr-x  2 runner runner     4096 Dec  1 09:23 .
+drwxr-xr-x 29 runner runner     4096 Dec  1 08:48 ..
+-rw-r--r--  1 runner runner 13258255 Dec  1 09:23 angsa-burunghantu-chunk-00
+-rw-r--r--  1 runner runner 15882733 Dec  1 09:23 bintanglaut-gurita-chunk-00
+-rw-r--r--  1 runner runner  9289939 Dec  1 09:23 kanguru-kurakura-chunk-00
+-rw-r--r--  1 runner runner     4566 Dec  1 09:23 log.txt
+-rw-r--r--  1 runner runner     2560 Dec  1 09:23 render_all.log
++ echo RENDER_JOB_DONE
+RENDER_JOB_DONE
+=== Selesai. Kode keluar: 0 ===
